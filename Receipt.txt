@@ -1,3 +1,11 @@
+Patient Name: JASMINE
+Diagnosis: Dengue
+Admit Date: 10/10/26
+Room Rate: 2000
+Doctor Fee: 1500
+Pharmacy Fee: 500
+
+ 
 BILL BREAKDOWN
 
 Days Stayed: 5
@@ -13,3 +21,4 @@ PHILHEALTH DEDUCTION: DISCOUNT:
 
 NET AMOUNT DUE:
 ₱14400.00
+--------------------------------
