@@ -5,3 +5,18 @@ Room Rate: 2000
 Doctor Fee: 1500
 Pharmacy Fee: 500
 -----------------------------------
+Patient Name: matt
+Diagnosis: dengue
+Admit Date: 10/25/26
+Room Rate: 1000
+Doctor Fee: 3000
+Pharmacy Fee: 1500
+-----------------------------------
+
+Patient Name: JASMINE
+Diagnosis: Dengue
+Admit Date: 10/10/26
+Room Rate: 2000
+Doctor Fee: 1500
+Pharmacy Fee: 500
+-----------------------------------

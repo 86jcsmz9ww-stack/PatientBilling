@@ -4,49 +4,49 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import javax.swing.JOptionPane;
 
 public class Billing extends javax.swing.JFrame {
 
-    ArrayList<String> patients = new ArrayList<>();
+   HashMap<String, String> patients = new HashMap<>();
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Billing.class.getName());
     
-    //constructor
+
     public Billing() {
         initComponents();
+        
+        
+        //so that the dropdown menu will contain save patient once window open
         loadPatientsToComboBox();
+        
         //JFrameMethods
         setSize(1000, 600);//width&height
         setLocationRelativeTo(null);//para mag appear yung window sa center it screen.
-        setResizable(false);//if false, displayed cannot be resized.
+        setResizable(false);//naka false so that display cannot be resized.
     }
     
     private void loadPatientsToComboBox() {
 
-    cmbPatient.removeAllItems();
+    cmbPatient.removeAllItems();//para indi mag duplicate sa downdropMenu
     cmbPatient.addItem("Select Patient");
 
-    try (BufferedReader br = new BufferedReader(
-            new FileReader("patients.txt"))) {
+    try (BufferedReader br = new BufferedReader(new FileReader("patients.txt"))) {
 
         String line;
-
         while ((line = br.readLine()) != null) {
 
             if (line.startsWith("Patient Name:")) {
 
-                String patientName =
-                        line.replace("Patient Name:", "").trim();
-
+                String patientName = line.replace("Patient Name:", "").trim();
                 cmbPatient.addItem(patientName);
             }
         }
 
     } catch (IOException e) {
 
-        JOptionPane.showMessageDialog(this,
-                "Error loading patients.");
+        JOptionPane.showMessageDialog(this, "Error loading patients.");
     }
 
 
@@ -342,10 +342,11 @@ public class Billing extends javax.swing.JFrame {
                             .addComponent(jLabel16)
                             .addComponent(jLabel9))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtDiscount, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtPhilHealthDeduction, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(cmbPatient))
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cmbPatient, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(txtDiscount, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtPhilHealthDeduction, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(33, 33, 33)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel11)
@@ -447,23 +448,30 @@ public class Billing extends javax.swing.JFrame {
     //SAVE PATIENT - BUTTON
     private void btnSavePatientActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSavePatientActionPerformed
 
-        if (txtPatientName.getText().trim().isEmpty()
-                || txtDiagnosis.getText().trim().isEmpty()
-                || txtAdmitDate.getText().trim().isEmpty()
-                || txtRoomRate.getText().trim().isEmpty()
-                || txtDoctorFee.getText().trim().isEmpty()
-                || txtPharmacyFee.getText().trim().isEmpty()) {
+        if (txtPatientName.getText().isEmpty()
+                || txtDiagnosis.getText().isEmpty()
+                || txtAdmitDate.getText().isEmpty()
+                || txtRoomRate.getText().isEmpty()
+                || txtDoctorFee.getText().isEmpty()
+                || txtPharmacyFee.getText().isEmpty()) {
 
             JOptionPane.showMessageDialog(this,"Please fill out all fields.");
             return;
             
         }
         try {
-            String patientInfo = txtPatientName.getText() + " | "   + txtDiagnosis.getText() + " | " + txtAdmitDate.getText();
+            String name = txtPatientName.getText().trim();
 
-            patients.add(patientInfo);//Gina add du String into the arrayList
+            if (patients.containsKey(name)) {
+                JOptionPane.showMessageDialog(this, "This patient already exists.");
+                return;
+            }
 
-            FileWriter writer = new FileWriter("patients.txt", true);
+            String details = txtDiagnosis.getText() + "," + txtAdmitDate.getText() + "," + txtRoomRate.getText() + "," + txtDoctorFee.getText() + ","+ txtPharmacyFee.getText();
+            patients.put(name, details);
+
+           
+            FileWriter writer = new FileWriter("patients.txt", true);//without true the old data would be overwritten
 
             writer.write("Patient Name: " + txtPatientName.getText() + "\n");
             writer.write("Diagnosis: " + txtDiagnosis.getText() + "\n");
@@ -510,9 +518,9 @@ public class Billing extends javax.swing.JFrame {
     //COMPUTE BILL - BUTTON
     private void btnComputeBillActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnComputeBillActionPerformed
 
-        if (txtRoomRate.getText().trim().isEmpty()
-                || txtDoctorFee.getText().trim().isEmpty()
-                || txtPharmacyFee.getText().trim().isEmpty()) {
+        if (txtRoomRate.getText().isEmpty()
+                || txtDoctorFee.getText().isEmpty()
+                || txtPharmacyFee.getText().isEmpty()) {
 
             JOptionPane.showMessageDialog(this, "Please enter all billing information.");
             return;
@@ -546,21 +554,21 @@ public class Billing extends javax.swing.JFrame {
 
             // Display the Bill Breakdown
             txtTotal.setText(
-                    " "
+                    (" ")
                     +"\nBILL BREAKDOWN\n\n"
                     + "Days Stayed: " + daysStayed
-                    + "\n\nRoom Rate (" + daysStayed + " days): ₱"
-                    + String.format("%.2f", roomTotal)
-                    + "\nDoctor Fee (" + daysStayed + " days): ₱"
-                    + String.format("%.2f", doctorTotal)
-                    + "\nPharmacy Fee: ₱"
-                    + String.format("%.2f", pharmacyFee)
-                    + "\n\nTotal: ₱"
-                    + String.format("%.2f", total)
-                    + "\n\nPHILHEALTH DEDUCTION: DISCOUNT:\n₱"
-                    + String.format("%.2f", deduction)
-                    + "\n\nNET AMOUNT DUE:\n₱"
-                    + String.format("%.2f", netAmount)
+                            
+                    + "\n\nRoom Rate (" + daysStayed + " days): ₱" + String.format("%.2f", roomTotal)
+                            
+                    + "\nDoctor Fee (" + daysStayed + " days): ₱" + String.format("%.2f", doctorTotal)
+                   
+                    + "\nPharmacy Fee: ₱" + String.format("%.2f", pharmacyFee)
+                   
+                    + "\n\nTotal: ₱" + String.format("%.2f", total)
+                    
+                    + "\n\nPHILHEALTH DEDUCTION: DISCOUNT:\n₱" + String.format("%.2f", deduction)
+                            
+                    + "\n\nNET AMOUNT DUE:\n₱" + String.format("%.2f", netAmount)
             );
 
         } catch (NumberFormatException e) {
@@ -578,7 +586,8 @@ public class Billing extends javax.swing.JFrame {
     }//GEN-LAST:event_txtDiscountActionPerformed
 
     private void btnSaveReceiptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveReceiptActionPerformed
-        if (txtTotal.getText().trim().isEmpty()) {
+       
+        if (txtTotal.getText().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please compute the bill first.");
             return;
         }
@@ -586,14 +595,27 @@ public class Billing extends javax.swing.JFrame {
         
         try {
 
-            FileWriter writer = new FileWriter("patients.txt", true); //true means gina "append"
-            writer.write("Discharge Date: " + txtDischargeDate.getText() + "\n");
-            writer.write("PhilHealth Deduction: " + txtPhilHealthDeduction.getText() + "\n");
-            writer.write("Discount: " + txtDiscount.getText() + "\n");
-            writer.write("--------------------------------\n");
+            FileWriter writer = new FileWriter("Receipt.txt", true); //true means gina append
+            writer.write("PATIENT BILLING RECEIPT\n");
+            writer.write("=================================\n");
+
+            writer.write("Patient Name: " + txtPatientName.getText() + "\n");
+
+            writer.write("Diagnosis: " + txtDiagnosis.getText() + "\n");
+
+            writer.write("Admit Date: " + txtAdmitDate.getText() + "\n");
+
+            writer.write("Discharge Date: "+ txtDischargeDate.getText() + "\n\n");
+
+            writer.write("PhilHealth Deduction: "+ txtPhilHealthDeduction.getText() + "\n");
+
+            writer.write("Discount: "+ txtDiscount.getText() + "\n\n");
+
+            writer.write(txtTotal.getText() + "\n");
+            writer.write("=================================\n\n");    
             writer.close();
 
-            JOptionPane.showMessageDialog(this, "Receipt saved successfully!");
+            JOptionPane.showMessageDialog(this,"Receipt saved successfully!");
 
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this, "Error saving receipt.");
@@ -610,17 +632,16 @@ public class Billing extends javax.swing.JFrame {
 
     private void cmbPatientActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbPatientActionPerformed
         if (cmbPatient.getSelectedItem() == null) {
-    return;
-}
+            return;
+        }
         
         String selectedPatient = cmbPatient.getSelectedItem().toString();
 
         try (BufferedReader br = new BufferedReader(new FileReader("patients.txt"))) {
 
             String line;
-
             while ((line = br.readLine()) != null) {
-
+               
                 if (line.equals("Patient Name: " + selectedPatient)) {
 
                     txtPatientName.setText(line.replace("Patient Name: ", ""));
@@ -635,7 +656,7 @@ public class Billing extends javax.swing.JFrame {
             }
 
         } catch (IOException e) {
-            JOptionPane.showMessageDialog(this,"Error loading patient information.");
+            JOptionPane.showMessageDialog(this, "Error loading patient information.");
         }
 
 

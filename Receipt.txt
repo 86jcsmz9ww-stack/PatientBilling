@@ -1,24 +1,27 @@
-Patient Name: JASMINE
-Diagnosis: Dengue
-Admit Date: 10/10/26
-Room Rate: 2000
-Doctor Fee: 1500
-Pharmacy Fee: 500
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: matt
+Diagnosis: dengue
+Admit Date: 10/25/26
+Discharge Date: 10/30/26
 
- 
+PhilHealth Deduction: 20%
+Discount: ₱4300.00
+
 BILL BREAKDOWN
 
 Days Stayed: 5
 
-Room Rate (5 days): ₱10000.00
-Doctor Fee (5 days): ₱7500.00
-Pharmacy Fee: ₱500.00
+Room Rate (5 days): ₱5000.00
+Doctor Fee (5 days): ₱15000.00
+Pharmacy Fee: ₱1500.00
 
-Total: ₱18000.00
+Total: ₱21500.00
 
 PHILHEALTH DEDUCTION: DISCOUNT:
-₱3600.00
+₱4300.00
 
 NET AMOUNT DUE:
-₱14400.00
---------------------------------
+₱17200.00
+=================================
+
