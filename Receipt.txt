@@ -25,3 +25,143 @@ NET AMOUNT DUE:
 ₱17200.00
 =================================
 
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: Carl Perez
+Diagnosis: Fever
+Admit Date: 11/30/2026
+Discharge Date: 12/03/2026
+
+PhilHealth Deduction: 
+Discount: ₱-1060.00
+
+ 
+BILL BREAKDOWN
+
+Days Stayed: -27
+
+Room Rate (-27 days): ₱-2700.00
+Doctor Fee (-27 days): ₱-2700.00
+Pharmacy Fee: ₱100.00
+
+Total: ₱-5300.00
+
+PHILHEALTH DEDUCTION: DISCOUNT:
+₱-1060.00
+
+NET AMOUNT DUE:
+₱-4240.00
+=================================
+
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: Carl Perez
+Diagnosis: Fever
+Admit Date: 11/30/26
+Discharge Date: 12/02/26
+
+PhilHealth Deduction: 100.00
+Discount: 100.00
+
+
+BILL BREAKDOWN
+
+Days Stayed: 2
+
+Room Rate (2 days): P200.00
+Doctor Fee (2 days): P200.00
+Pharmacy Fee: P100.00
+
+Total: P500.00
+
+PHILHEALTH DEDUCTION / DISCOUNT:
+P100.00
+
+NET AMOUNT DUE:
+P400.00
+=================================
+
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: Carl Perez
+Diagnosis: Fever
+Admit Date: 11/30/26
+Discharge Date: 12/02/26
+
+PhilHealth Deduction: 100.00
+Discount: 100.00
+
+
+BILL BREAKDOWN
+
+Days Stayed: 2
+
+Room Rate (2 days): P200.00
+Doctor Fee (2 days): P200.00
+Pharmacy Fee: P100.00
+
+Total: P500.00
+
+PHILHEALTH DEDUCTION / DISCOUNT:
+P100.00
+
+NET AMOUNT DUE:
+P400.00
+=================================
+
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: Carl Perez
+Diagnosis: Fever
+Admit Date: 11/30/26
+Discharge Date: 12/02/26
+
+PhilHealth Deduction: 100.00
+Discount: 100.00
+
+
+BILL BREAKDOWN
+
+Days Stayed: 2
+
+Room Rate (2 days): P200.00
+Doctor Fee (2 days): P200.00
+Pharmacy Fee: P100.00
+
+Total: P500.00
+
+PHILHEALTH DEDUCTION / DISCOUNT:
+P100.00
+
+NET AMOUNT DUE:
+P400.00
+=================================
+
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: carl
+Diagnosis: fever
+Admit Date: 11/30/26
+Discharge Date: 12/02/26
+
+PhilHealth Deduction: 340.00
+Discount: 340.00
+
+
+BILL BREAKDOWN
+
+Days Stayed: 2
+
+Room Rate (2 days): P400.00
+Doctor Fee (2 days): P1000.00
+Pharmacy Fee: P300.00
+
+Total: P1700.00
+
+PHILHEALTH DEDUCTION / DISCOUNT:
+P340.00
+
+NET AMOUNT DUE:
+P1360.00
+=================================
+

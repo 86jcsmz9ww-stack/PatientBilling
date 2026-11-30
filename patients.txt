@@ -20,3 +20,23 @@ Room Rate: 2000
 Doctor Fee: 1500
 Pharmacy Fee: 500
 -----------------------------------
+Patient Name: Carl Perez
+Diagnosis: Fever
+Admit Date: 11/30/26
+Room Rate: 100
+Doctor Fee: 100
+Pharmacy Fee: 100
+Discharge Date: 12/02/26
+Discount: 100.00
+Total: 400.00
+-----------------------------------
+Patient Name: carl
+Diagnosis: fever
+Admit Date: 11/30/26
+Room Rate: 200
+Doctor Fee: 500
+Pharmacy Fee: 300
+Discharge Date: 12/02/26
+Discount: 340.00
+Total: 1360.00
+-----------------------------------
