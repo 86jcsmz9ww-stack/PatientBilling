@@ -15,15 +15,7 @@ public class PatientReport extends javax.swing.JFrame {
         initComponents();
         setSize(1000, 600);
         setLocationRelativeTo(null);
-        setResizable(false); //
-
-        tblBillingHistory.setBackground(Color.WHITE);
-        tblBillingHistory.setForeground(Color.BLACK);
-
-        jScrollPane1.getViewport().setBackground(Color.WHITE);
-        tblBillingHistory.setShowHorizontalLines(false);
-        tblBillingHistory.setShowVerticalLines(false);
-        
+        setResizable(false);       
 
     }
 
@@ -241,96 +233,86 @@ public class PatientReport extends javax.swing.JFrame {
     }//GEN-LAST:event_txtToActionPerformed
 
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
-       if (txtPatientInitial.getText().trim().isEmpty()
-        || txtFrom.getText().trim().isEmpty()
-        || txtTo.getText().trim().isEmpty()) {
+        if (txtPatientInitial.getText().trim().isEmpty()
+                || txtFrom.getText().trim().isEmpty()
+                || txtTo.getText().trim().isEmpty()) {
 
-    JOptionPane.showMessageDialog(this, "Please fill out all fields.");
-    return;
-}
-
-try {
-
-    BufferedReader reader = new BufferedReader(new FileReader("patients.txt"));
-
-    String line;
-    DefaultTableModel model  = (DefaultTableModel) tblBillingHistory.getModel();
-
-    model.setRowCount(0);
-
-    String initial = txtPatientInitial.getText().trim().toLowerCase();
-
-    String patientName = "";
-    String admitDate = "";
-    String dischargeDate = "";
-    String roomRate = "";
-    String doctorFee = "";
-    String pharmacyFee = "";
-    String total ="";
-
-    while ((line = reader.readLine()) != null) {
-
-        if (line.startsWith("Patient Name:")) {
-            patientName = line.replace("Patient Name:", "").trim();
+            JOptionPane.showMessageDialog(this, "Please fill out all fields.");
+            return;
         }
 
-        if (line.startsWith("Admit Date:")) {
-            admitDate = line.replace("Admit Date:", "").trim();
-        }
+        try {
 
-        if (line.startsWith("Discharge:")) {
-            dischargeDate = line.replace("Discharge Date:", "").trim();
-        }
+            BufferedReader reader = new BufferedReader(new FileReader("patients.txt"));
 
-        if (line.startsWith("Room Rate:")) {
-            roomRate = line.replace("Room Rate:", "").trim();
-        }
+            String line;
+            DefaultTableModel model = (DefaultTableModel) tblBillingHistory.getModel();
 
-        if (line.startsWith("Doctor Fee:")) {
-            doctorFee = line.replace("Doctor Fee:", "").trim();
-        }
+            model.setRowCount(0);
 
-        if (line.startsWith("Pharmacy Fee:")) {
+            String initial = txtPatientInitial.getText().trim().toLowerCase();
 
-            pharmacyFee = line.replace("Pharmacy Fee:", "").trim();
+            String patientName = "";
+            String admitDate = "";
+            String dischargeDate = "";
+            String roomRate = "";
+            String doctorFee = "";
+            String pharmacyFee = "";
+            String total = "";
 
-            if (patientName.toLowerCase().startsWith(initial)) {
+            while ((line = reader.readLine()) != null) {
 
-                model.addRow(new Object[]{
-                    patientName,
-                    admitDate,
-                    dischargeDate,
-                    roomRate,
-                    doctorFee,
-                    pharmacyFee,
-                    "",
-                    ""
-                });
+                if (line.startsWith("Patient Name:")) {
+                    patientName = line.replace("Patient Name:", "").trim();
+                }
+
+                if (line.startsWith("Admit Date:")) {
+                    admitDate = line.replace("Admit Date:", "").trim();
+                }
+
+                if (line.startsWith("Discharge:")) {
+                    dischargeDate = line.replace("Discharge Date:", "").trim();
+                }
+
+                if (line.startsWith("Room Rate:")) {
+                    roomRate = line.replace("Room Rate:", "").trim();
+                }
+
+                if (line.startsWith("Doctor Fee:")) {
+                    doctorFee = line.replace("Doctor Fee:", "").trim();
+                }
+
+                if (line.startsWith("Pharmacy Fee:")) {
+
+                    pharmacyFee = line.replace("Pharmacy Fee:", "").trim();
+
+                    if (patientName.toLowerCase().startsWith(initial)) {
+
+                        model.addRow(new Object[]{patientName,admitDate, dischargeDate, roomRate, doctorFee,pharmacyFee,});
+                    }
+                }
             }
+
+            reader.close();
+
+            if (model.getRowCount() == 0) {
+                JOptionPane.showMessageDialog(this,"No matching patient found.");
+            }
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, e.getMessage());
         }
-    }
-
-    reader.close();
-
-    if (model.getRowCount() == 0) {
-        JOptionPane.showMessageDialog(this,
-                "No matching patient found.");
-    }
-
-} catch (Exception e) {
-    JOptionPane.showMessageDialog(this, e.getMessage());
-}
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void btnClearAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearAllActionPerformed
         txtPatientInitial.setText("");
         txtFrom.setText("");
         txtTo.setText("");
-        
+
     }//GEN-LAST:event_btnClearAllActionPerformed
 
     private void btnPatientReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPatientReportActionPerformed
-       Billing report = new Billing();
+        Billing report = new Billing();
         report.setVisible(true);
 
         this.dispose(); // closes Billing window

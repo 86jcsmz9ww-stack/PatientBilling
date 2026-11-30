@@ -1,21 +1,54 @@
 
 import java.io.FileWriter;
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import javax.swing.JOptionPane;
 
 public class Billing extends javax.swing.JFrame {
 
-    ArrayList<String> patients = new ArrayList<>();
+   HashMap<String, String> patients = new HashMap<>();
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Billing.class.getName());
+    
 
     public Billing() {
         initComponents();
+        
+        
+        //so that the dropdown menu will contain save patient once window open
+        loadPatientsToComboBox();
+        
+        //JFrameMethods
+        setSize(1000, 600);//width&height
+        setLocationRelativeTo(null);//para mag appear yung window sa center it screen.
+        setResizable(false);//naka false so that display cannot be resized.
+    }
+    
+    private void loadPatientsToComboBox() {
 
-        setSize(1000, 600);
-        setLocationRelativeTo(null);//makes window appear sa center it screen.
-        setResizable(false);
+    cmbPatient.removeAllItems();//para indi mag duplicate sa downdropMenu
+    cmbPatient.addItem("Select Patient");
+
+    try (BufferedReader br = new BufferedReader(new FileReader("patients.txt"))) {
+
+        String line;
+        while ((line = br.readLine()) != null) {
+
+            if (line.startsWith("Patient Name:")) {
+
+                String patientName = line.replace("Patient Name:", "").trim();
+                cmbPatient.addItem(patientName);
+            }
+        }
+
+    } catch (IOException e) {
+
+        JOptionPane.showMessageDialog(this, "Error loading patients.");
+    }
+
 
     }
 
@@ -32,8 +65,8 @@ public class Billing extends javax.swing.JFrame {
         txtRoomRate = new javax.swing.JTextField();
         txtDiagnosis = new javax.swing.JTextField();
         txtAdmitDate = new javax.swing.JTextField();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        btnClearAll = new javax.swing.JButton();
+        btnSavePatient = new javax.swing.JButton();
         txtPharmacyFee = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -42,20 +75,20 @@ public class Billing extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         txtDischargeDate = new javax.swing.JTextField();
-        txtPatientname = new javax.swing.JTextField();
-        jButton6 = new javax.swing.JButton();
+        btnComputeBill = new javax.swing.JButton();
         jLabel9 = new javax.swing.JLabel();
-        jTextField10 = new javax.swing.JTextField();
+        txtPhilHealthDeduction = new javax.swing.JTextField();
         txtDiscount = new javax.swing.JTextField();
         jLabel11 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
         jLabel16 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtTotal = new javax.swing.JTextArea();
-        jButton5 = new javax.swing.JButton();
+        btnSaveReceipt = new javax.swing.JButton();
+        cmbPatient = new javax.swing.JComboBox<>();
         jLabel1 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
-        jButton4 = new javax.swing.JButton();
+        btnPatientReport = new javax.swing.JButton();
 
         jTextField6.setBackground(new java.awt.Color(255, 255, 255));
         jTextField6.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
@@ -92,22 +125,22 @@ public class Billing extends javax.swing.JFrame {
         txtAdmitDate.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
         txtAdmitDate.addActionListener(this::txtAdmitDateActionPerformed);
 
-        jButton2.setBackground(new java.awt.Color(255, 255, 255));
-        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(102, 102, 102));
-        jButton2.setText("CLEAR ALL");
-        jButton2.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        jButton2.setBorderPainted(false);
-        jButton2.setFocusPainted(false);
-        jButton2.setOpaque(true);
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        btnClearAll.setBackground(new java.awt.Color(255, 255, 255));
+        btnClearAll.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnClearAll.setForeground(new java.awt.Color(102, 102, 102));
+        btnClearAll.setText("CLEAR ALL");
+        btnClearAll.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnClearAll.setBorderPainted(false);
+        btnClearAll.setFocusPainted(false);
+        btnClearAll.setOpaque(true);
+        btnClearAll.addActionListener(this::btnClearAllActionPerformed);
 
-        jButton3.setBackground(new java.awt.Color(0, 105, 255));
-        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jButton3.setForeground(new java.awt.Color(255, 255, 255));
-        jButton3.setText("SAVE PATIENT");
-        jButton3.setBorder(null);
-        jButton3.addActionListener(this::jButton3ActionPerformed);
+        btnSavePatient.setBackground(new java.awt.Color(0, 105, 255));
+        btnSavePatient.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnSavePatient.setForeground(new java.awt.Color(255, 255, 255));
+        btnSavePatient.setText("SAVE PATIENT");
+        btnSavePatient.setBorder(null);
+        btnSavePatient.addActionListener(this::btnSavePatientActionPerformed);
 
         txtPharmacyFee.setBackground(new java.awt.Color(255, 255, 255));
         txtPharmacyFee.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
@@ -162,9 +195,9 @@ public class Billing extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(btnSavePatient, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(btnClearAll, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(12, 12, 12))
                             .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                 .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -191,8 +224,8 @@ public class Billing extends javax.swing.JFrame {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(btnSavePatient, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnClearAll, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(24, 24, 24))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(18, 18, 18)
@@ -215,23 +248,19 @@ public class Billing extends javax.swing.JFrame {
         txtDischargeDate.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
         txtDischargeDate.addActionListener(this::txtDischargeDateActionPerformed);
 
-        txtPatientname.setBackground(new java.awt.Color(255, 255, 255));
-        txtPatientname.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
-        txtPatientname.addActionListener(this::txtPatientnameActionPerformed);
-
-        jButton6.setBackground(new java.awt.Color(0, 105, 255));
-        jButton6.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jButton6.setForeground(new java.awt.Color(255, 255, 255));
-        jButton6.setText("COMPUTE BILL");
-        jButton6.setBorder(null);
-        jButton6.addActionListener(this::jButton6ActionPerformed);
+        btnComputeBill.setBackground(new java.awt.Color(0, 105, 255));
+        btnComputeBill.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnComputeBill.setForeground(new java.awt.Color(255, 255, 255));
+        btnComputeBill.setText("COMPUTE BILL");
+        btnComputeBill.setBorder(null);
+        btnComputeBill.addActionListener(this::btnComputeBillActionPerformed);
 
         jLabel9.setForeground(new java.awt.Color(102, 102, 102));
-        jLabel9.setText("ENTER ADMITTED PATIENT");
+        jLabel9.setText("SELECT ADMITTED PATIENT");
 
-        jTextField10.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField10.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
-        jTextField10.addActionListener(this::jTextField10ActionPerformed);
+        txtPhilHealthDeduction.setBackground(new java.awt.Color(255, 255, 255));
+        txtPhilHealthDeduction.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
+        txtPhilHealthDeduction.addActionListener(this::txtPhilHealthDeductionActionPerformed);
 
         txtDiscount.setBackground(new java.awt.Color(255, 255, 255));
         txtDiscount.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
@@ -253,12 +282,16 @@ public class Billing extends javax.swing.JFrame {
         txtTotal.setBorder(javax.swing.BorderFactory.createEtchedBorder(java.awt.Color.lightGray, null));
         jScrollPane1.setViewportView(txtTotal);
 
-        jButton5.setBackground(new java.awt.Color(0, 105, 255));
-        jButton5.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jButton5.setForeground(new java.awt.Color(255, 255, 255));
-        jButton5.setText("SAVE RECEIPT");
-        jButton5.setBorder(null);
-        jButton5.addActionListener(this::jButton5ActionPerformed);
+        btnSaveReceipt.setBackground(new java.awt.Color(0, 105, 255));
+        btnSaveReceipt.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnSaveReceipt.setForeground(new java.awt.Color(255, 255, 255));
+        btnSaveReceipt.setText("SAVE RECEIPT");
+        btnSaveReceipt.setBorder(null);
+        btnSaveReceipt.addActionListener(this::btnSaveReceiptActionPerformed);
+
+        cmbPatient.setBackground(new java.awt.Color(255, 255, 255));
+        cmbPatient.setForeground(new java.awt.Color(51, 51, 51));
+        cmbPatient.addActionListener(this::cmbPatientActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -269,14 +302,13 @@ public class Billing extends javax.swing.JFrame {
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                         .addGap(32, 32, 32)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                 .addGroup(jPanel3Layout.createSequentialGroup()
                                     .addComponent(jLabel11)
                                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                     .addComponent(jLabel12))
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addComponent(jLabel9, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 173, Short.MAX_VALUE)
-                                    .addComponent(txtPatientname, javax.swing.GroupLayout.Alignment.LEADING)))
+                                .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, 173, Short.MAX_VALUE)
+                                .addComponent(cmbPatient, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addComponent(txtDischargeDate, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(3, 3, 3)))
@@ -287,16 +319,16 @@ public class Billing extends javax.swing.JFrame {
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addGap(99, 99, 99)
                                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(btnComputeBill, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(jPanel3Layout.createSequentialGroup()
-                                        .addComponent(jTextField10, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(txtPhilHealthDeduction, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                         .addComponent(txtDiscount, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 52, Short.MAX_VALUE)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 355, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 355, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(btnSaveReceipt, javax.swing.GroupLayout.PREFERRED_SIZE, 355, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         jPanel3Layout.setVerticalGroup(
@@ -305,15 +337,16 @@ public class Billing extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                        .addGap(0, 20, Short.MAX_VALUE)
+                        .addGap(20, 20, 20)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel16)
                             .addComponent(jLabel9))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtDiscount, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTextField10, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtPatientname, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cmbPatient, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(txtDiscount, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtPhilHealthDeduction, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(33, 33, 33)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel11)
@@ -321,12 +354,12 @@ public class Billing extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(txtDischargeDate, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(btnComputeBill, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(70, 70, 70))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                         .addComponent(jScrollPane1)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnSaveReceipt, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(11, 11, 11))))
         );
 
@@ -338,12 +371,12 @@ public class Billing extends javax.swing.JFrame {
         jLabel8.setForeground(new java.awt.Color(102, 102, 102));
         jLabel8.setText("DISCHARGE & BILLING COMPUTATION");
 
-        jButton4.setBackground(new java.awt.Color(0, 105, 255));
-        jButton4.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jButton4.setForeground(new java.awt.Color(255, 255, 255));
-        jButton4.setText("PATIENT REPORT");
-        jButton4.setBorder(null);
-        jButton4.addActionListener(this::jButton4ActionPerformed);
+        btnPatientReport.setBackground(new java.awt.Color(0, 105, 255));
+        btnPatientReport.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnPatientReport.setForeground(new java.awt.Color(255, 255, 255));
+        btnPatientReport.setText("PATIENT REPORT");
+        btnPatientReport.setBorder(null);
+        btnPatientReport.addActionListener(this::btnPatientReportActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -357,7 +390,7 @@ public class Billing extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createSequentialGroup()
                             .addComponent(jLabel1)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(btnPatientReport, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addContainerGap(52, Short.MAX_VALUE))
@@ -368,7 +401,7 @@ public class Billing extends javax.swing.JFrame {
                 .addGap(12, 12, 12)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel1)
-                    .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnPatientReport, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -413,61 +446,66 @@ public class Billing extends javax.swing.JFrame {
     }//GEN-LAST:event_jTextField6ActionPerformed
     
     //SAVE PATIENT - BUTTON
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        
-        if (txtPatientName.getText().trim().isEmpty()
-                || txtDiagnosis.getText().trim().isEmpty()
-                || txtAdmitDate.getText().trim().isEmpty()
-                || txtDischargeDate.getText().trim().isEmpty()
-                || txtRoomRate.getText().trim().isEmpty()
-                || txtDoctorFee.getText().trim().isEmpty()
-                || txtDiscount.getText().trim().isEmpty()
-                || txtPharmacyFee.getText().trim().isEmpty()) {
+    private void btnSavePatientActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSavePatientActionPerformed
+
+        if (txtPatientName.getText().isEmpty()
+                || txtDiagnosis.getText().isEmpty()
+                || txtAdmitDate.getText().isEmpty()
+                || txtRoomRate.getText().isEmpty()
+                || txtDoctorFee.getText().isEmpty()
+                || txtPharmacyFee.getText().isEmpty()) {
 
             JOptionPane.showMessageDialog(this,"Please fill out all fields.");
             return;
             
         }
         try {
-            String patientInfo = txtPatientName.getText() + " | "   + txtDiagnosis.getText() + " | " + txtAdmitDate.getText();
+            String name = txtPatientName.getText().trim();
 
-            patients.add(patientInfo);//Gina add du String into the arrayList
+            if (patients.containsKey(name)) {
+                JOptionPane.showMessageDialog(this, "This patient already exists.");
+                return;
+            }
 
-            FileWriter writer = new FileWriter("patients.txt", true);
+            String details = txtDiagnosis.getText() + "," + txtAdmitDate.getText() + "," + txtRoomRate.getText() + "," + txtDoctorFee.getText() + ","+ txtPharmacyFee.getText();
+            patients.put(name, details);
+
+           
+            FileWriter writer = new FileWriter("patients.txt", true);//without true the old data would be overwritten
 
             writer.write("Patient Name: " + txtPatientName.getText() + "\n");
-            writer.write("Discharge Date: " + txtDischargeDate.getText() + "\n");
             writer.write("Diagnosis: " + txtDiagnosis.getText() + "\n");
             writer.write("Admit Date: " + txtAdmitDate.getText() + "\n");
             writer.write("Room Rate: " + txtRoomRate.getText() + "\n");
             writer.write("Doctor Fee: " + txtDoctorFee.getText() + "\n");
             writer.write("Pharmacy Fee: " + txtPharmacyFee.getText() + "\n");
-            writer.write("Discount: " + txtDiscount.getText() + "\n");
             writer.write("-----------------------------------\n");
 
             writer.close();
-
+            
+            loadPatientsToComboBox();
+            
         JOptionPane.showMessageDialog(this, "Patient record saved successfully!");
 
     } catch (IOException e) {
-        JOptionPane.showMessageDialog(this, "Error saving file!");
+        JOptionPane.showMessageDialog(this, "Error saving file");
     
 }
-    }//GEN-LAST:event_jButton3ActionPerformed
+    }//GEN-LAST:event_btnSavePatientActionPerformed
 
     private void txtPatientNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPatientNameActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtPatientNameActionPerformed
     
     //CLEAR ALL BUTTON
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void btnClearAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearAllActionPerformed
         txtPatientName.setText("");
         txtDiagnosis.setText("");
         txtAdmitDate.setText("");
         txtRoomRate.setText("");
         txtDoctorFee.setText("");
         txtPharmacyFee.setText("");
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_btnClearAllActionPerformed
 
     private void txtPharmacyFeeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPharmacyFeeActionPerformed
         // TODO add your handling code here:
@@ -476,21 +514,17 @@ public class Billing extends javax.swing.JFrame {
     private void txtDischargeDateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDischargeDateActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtDischargeDateActionPerformed
-
-    private void txtPatientnameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPatientnameActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtPatientnameActionPerformed
     
     //COMPUTE BILL - BUTTON
-    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+    private void btnComputeBillActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnComputeBillActionPerformed
 
-        if (txtRoomRate.getText().trim().isEmpty()
-                || txtDoctorFee.getText().trim().isEmpty()
-                || txtPharmacyFee.getText().trim().isEmpty()) {
+        if (txtRoomRate.getText().isEmpty()
+                || txtDoctorFee.getText().isEmpty()
+                || txtPharmacyFee.getText().isEmpty()) {
 
             JOptionPane.showMessageDialog(this, "Please enter all billing information.");
             return;
-        }
+        } 
 
         try {
 
@@ -520,38 +554,40 @@ public class Billing extends javax.swing.JFrame {
 
             // Display the Bill Breakdown
             txtTotal.setText(
-                    "\nBILL BREAKDOWN\n\n"
+                    (" ")
+                    +"\nBILL BREAKDOWN\n\n"
                     + "Days Stayed: " + daysStayed
-                    + "\n\nRoom Rate (" + daysStayed + " days): ₱"
-                    + String.format("%.2f", roomTotal)
-                    + "\nDoctor Fee (" + daysStayed + " days): ₱"
-                    + String.format("%.2f", doctorTotal)
-                    + "\nPharmacy Fee: ₱"
-                    + String.format("%.2f", pharmacyFee)
-                    + "\n\nTotal: ₱"
-                    + String.format("%.2f", total)
-                    + "\n\nPHILHEALTH DEDUCTION: DISCOUNT:\n₱"
-                    + String.format("%.2f", deduction)
-                    + "\n\nNET AMOUNT DUE:\n₱"
-                    + String.format("%.2f", netAmount)
+                            
+                    + "\n\nRoom Rate (" + daysStayed + " days): ₱" + String.format("%.2f", roomTotal)
+                            
+                    + "\nDoctor Fee (" + daysStayed + " days): ₱" + String.format("%.2f", doctorTotal)
+                   
+                    + "\nPharmacy Fee: ₱" + String.format("%.2f", pharmacyFee)
+                   
+                    + "\n\nTotal: ₱" + String.format("%.2f", total)
+                    
+                    + "\n\nPHILHEALTH DEDUCTION: DISCOUNT:\n₱" + String.format("%.2f", deduction)
+                            
+                    + "\n\nNET AMOUNT DUE:\n₱" + String.format("%.2f", netAmount)
             );
 
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "Room Rate, Doctor Fee, and Pharmacy Fee must be numeric values.");
 
         }
-    }//GEN-LAST:event_jButton6ActionPerformed
+    }//GEN-LAST:event_btnComputeBillActionPerformed
 
-    private void jTextField10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField10ActionPerformed
+    private void txtPhilHealthDeductionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPhilHealthDeductionActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField10ActionPerformed
+    }//GEN-LAST:event_txtPhilHealthDeductionActionPerformed
 
     private void txtDiscountActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDiscountActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtDiscountActionPerformed
 
-    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-        if (txtTotal.getText().trim().isEmpty()) {
+    private void btnSaveReceiptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveReceiptActionPerformed
+       
+        if (txtTotal.getText().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please compute the bill first.");
             return;
         }
@@ -559,24 +595,72 @@ public class Billing extends javax.swing.JFrame {
         
         try {
 
-            FileWriter writer = new FileWriter("Receipt.txt");
-            writer.write(txtTotal.getText());
+            FileWriter writer = new FileWriter("Receipt.txt", true); //true means gina append
+            writer.write("PATIENT BILLING RECEIPT\n");
+            writer.write("=================================\n");
+
+            writer.write("Patient Name: " + txtPatientName.getText() + "\n");
+
+            writer.write("Diagnosis: " + txtDiagnosis.getText() + "\n");
+
+            writer.write("Admit Date: " + txtAdmitDate.getText() + "\n");
+
+            writer.write("Discharge Date: "+ txtDischargeDate.getText() + "\n\n");
+
+            writer.write("PhilHealth Deduction: "+ txtPhilHealthDeduction.getText() + "\n");
+
+            writer.write("Discount: "+ txtDiscount.getText() + "\n\n");
+
+            writer.write(txtTotal.getText() + "\n");
+            writer.write("=================================\n\n");    
             writer.close();
 
-            JOptionPane.showMessageDialog(this, "Receipt saved successfully!");
+            JOptionPane.showMessageDialog(this,"Receipt saved successfully!");
 
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this, "Error saving receipt.");
 
         }
-    }//GEN-LAST:event_jButton5ActionPerformed
+    }//GEN-LAST:event_btnSaveReceiptActionPerformed
 
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+    private void btnPatientReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPatientReportActionPerformed
         PatientReport report = new PatientReport();
         report.setVisible(true);
 
         this.dispose(); // closes Billing window
-    }//GEN-LAST:event_jButton4ActionPerformed
+    }//GEN-LAST:event_btnPatientReportActionPerformed
+
+    private void cmbPatientActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbPatientActionPerformed
+        if (cmbPatient.getSelectedItem() == null) {
+            return;
+        }
+        
+        String selectedPatient = cmbPatient.getSelectedItem().toString();
+
+        try (BufferedReader br = new BufferedReader(new FileReader("patients.txt"))) {
+
+            String line;
+            while ((line = br.readLine()) != null) {
+               
+                if (line.equals("Patient Name: " + selectedPatient)) {
+
+                    txtPatientName.setText(line.replace("Patient Name: ", ""));
+                    txtDiagnosis.setText(br.readLine().replace("Diagnosis: ", ""));
+                    txtAdmitDate.setText(br.readLine().replace("Admit Date: ", ""));
+                    txtRoomRate.setText(br.readLine().replace("Room Rate: ", ""));
+                    txtDoctorFee.setText(br.readLine().replace("Doctor Fee: ", ""));
+                    txtPharmacyFee.setText(br.readLine().replace("Pharmacy Fee: ", ""));
+
+                    break;
+                }
+            }
+
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Error loading patient information.");
+        }
+
+
+    }//GEN-LAST:event_cmbPatientActionPerformed
 
 
     public static void main(String args[]) {
@@ -602,11 +686,12 @@ public class Billing extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
+    private javax.swing.JButton btnClearAll;
+    private javax.swing.JButton btnComputeBill;
+    private javax.swing.JButton btnPatientReport;
+    private javax.swing.JButton btnSavePatient;
+    private javax.swing.JButton btnSaveReceipt;
+    private javax.swing.JComboBox<String> cmbPatient;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
@@ -623,7 +708,6 @@ public class Billing extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextField jTextField10;
     private javax.swing.JTextField jTextField6;
     private javax.swing.JTextField txtAdmitDate;
     private javax.swing.JTextField txtDiagnosis;
@@ -631,8 +715,8 @@ public class Billing extends javax.swing.JFrame {
     private javax.swing.JTextField txtDiscount;
     private javax.swing.JTextField txtDoctorFee;
     private javax.swing.JTextField txtPatientName;
-    private javax.swing.JTextField txtPatientname;
     private javax.swing.JTextField txtPharmacyFee;
+    private javax.swing.JTextField txtPhilHealthDeduction;
     private javax.swing.JTextField txtRoomRate;
     private javax.swing.JTextArea txtTotal;
     // End of variables declaration//GEN-END:variables

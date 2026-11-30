@@ -1,16 +1,27 @@
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: matt
+Diagnosis: dengue
+Admit Date: 10/25/26
+Discharge Date: 10/30/26
+
+PhilHealth Deduction: 20%
+Discount: ₱4300.00
 
 BILL BREAKDOWN
 
-Days Stayed: -5
+Days Stayed: 5
 
-Room Rate (-5 days): ₱-1500.00
-Doctor Fee (-5 days): ₱-1500.00
-Pharmacy Fee: ₱300.00
+Room Rate (5 days): ₱5000.00
+Doctor Fee (5 days): ₱15000.00
+Pharmacy Fee: ₱1500.00
 
-Total: ₱-2700.00
+Total: ₱21500.00
 
 PHILHEALTH DEDUCTION: DISCOUNT:
-₱-540.00
+₱4300.00
 
 NET AMOUNT DUE:
-₱-2160.00
+₱17200.00
+=================================
+

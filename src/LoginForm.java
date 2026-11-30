@@ -9,10 +9,10 @@ public class LoginForm extends javax.swing.JFrame {
     public LoginForm() {
     initComponents();
     
-    jLabelError.setVisible(false);
-    setSize(1000, 600);
-    setLocationRelativeTo(null);
-    setResizable(false); 
+    jLabelError.setVisible(false);//error label that hides it when window feshly opens
+    setSize(1000, 600);//width&height
+    setLocationRelativeTo(null);//para mag appear yung window sa center it screen.
+    setResizable(false); //naka false so that display cannot be resized.
     
     
     }
